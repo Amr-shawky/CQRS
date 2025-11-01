@@ -1,5 +1,6 @@
 ﻿using CQRS.Features.Products.Createproduct.Commands;
 using CQRS.Features.Products.Createproduct.Dtos;
+using CQRS.Features.Products.Createproduct.Orchestrators;
 using CQRS.Features.Shared;
 using MediatR;
 
@@ -9,15 +10,15 @@ namespace CQRS.Features.Products.Createproduct.Endpoints
     {
         public static void MapCreateProductEndpoint(this WebApplication app)
         {
-            app.MapPost("/api/product", async (IMediator mediator, CreateProductDto dto) =>
+            app.MapPost("/api/Product", async (IMediator mediator, createfullproduct dto) =>
             {
-                var result = await mediator.Send(new CreateProductCommand(dto));
+                var result = await mediator.Send(new createproductwithcategoryorchestrator(dto));
                 return EndpointResponse<bool>.SuccessResponse(
                     result.IsSuccess
                 );
             })
             .WithName("CreateProduct")
-            .WithTags("products");
+            .WithTags("Products");
         }
     }
 }

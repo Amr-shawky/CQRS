@@ -1,10 +1,10 @@
-﻿namespace CQRS.Features.Products.GetAllProducts.Dtos
+﻿namespace CQRS.Features.Products.Createproduct.Dtos
 {
-    public class GetAllProductDto
+    public class createfullproduct
     {
         public string Name { get; set; }
         public decimal Price { get; set; }
         public int Stock { get; set; }
-        public int CategoryId { get; set; }
+        public string CategoryName { get; set; }
     }
 }

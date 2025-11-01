@@ -1,8 +1,11 @@
 
 using CQRS.Domain.Entities;
 using CQRS.Domain.Interfaces;
+using CQRS.Features.Categories.CreateCategory.Endpoints;
+using CQRS.Features.Categories.GetAllCategories.Endpoints;
 using CQRS.Features.Products.Createproduct.Endpoints;
-using CQRS.Features.Products.GetAllProducts.Endpoints;
+using CQRS.Features.Products.GetAllProduct.Endpoints;
+using CQRS.Features.Products.GetProductById.Endpoints;
 using CQRS.Infrastructure;
 using CQRS.Infrastructure.Repositories;
 using CQRS.Infrastructure.UnitOfWork;
@@ -31,6 +34,7 @@ namespace CQRS
             builder.Services.AddScoped(typeof(IBaseRepository<>), typeof(BaseRepository<>));
 
             builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+
             builder.Services.AddMediatR(typeof(Program).Assembly);
 
             var app = builder.Build();
@@ -43,13 +47,12 @@ namespace CQRS
                 app.UseSwaggerUI();
             }
 
-            app.MapGet("api/category", async (IBaseRepository<Category> categoryrepo) =>
-            {
-                return categoryrepo.GetAll();
-            });
-            app.MapGetAllEndpoint();
-            app.MapCreateProductEndpoint();
 
+            app.MapGetAllProductsEndpoint();
+            app.MapCreateProductEndpoint();
+            app.MapGetAllCategoriesEndpoint();
+            app.MapCreateCategoryEndpoint();
+            app.MapGetProductByIdEndpoint();
             app.UseHttpsRedirection();
 
             app.UseAuthorization();
